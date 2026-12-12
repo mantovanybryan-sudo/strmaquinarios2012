@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>STR Máquinas · Venda, Locação e Leilão de Máquinas Pesadas</title>
+<meta name="description" content="STR Máquinas — venda, locação e leilão de tratores, máquinas para escavação, mineração, agro, carretas, caminhões e drones de serviço. Niterói/RJ." />
+<meta name="theme-color" content="#0b0d10" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='5' fill='%230b0d10'/><path d='M12 5l5 8h-3v6H10v-6H7z' fill='%23ffc21a'/></svg>" />
+<style>
+  :root{
+    --bg:#0b0d10;
+    --bg-2:#0f1216;
+    --panel:#14181d;
+    --panel-2:#181d24;
+    --line:rgba(255,255,255,.08);
+    --line-2:rgba(255,255,255,.14);
+    --yellow:#ffc21a;
+    --yellow-2:#ff9d00;
+    --silver:#c9ced6;
+    --txt:#eef1f5;
+    --muted:#95a1b0;
+    --radius:16px;
+    --shadow:0 24px 60px rgba(0,0,0,.55);
+    font-family:"Segoe UI",Roboto,system-ui,-apple-system,Helvetica,Arial,sans-serif;
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  button,input,textarea,select{font-family:inherit;}
+  .wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 22px;}
+  h1,h2,h3,.eyebrow{text-transform:uppercase;letter-spacing:.5px;}
+  h2{font-size:clamp(24px,3.4vw,36px);font-weight:900;line-height:1.12;}
+  .eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:3px;color:var(--yellow);margin-bottom:14px;}
+  .muted{color:var(--muted);}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;border:0;cursor:pointer;
+    font-weight:800;font-size:14.5px;letter-spacing:.4px;text-transform:uppercase;
+    padding:14px 24px;border-radius:11px;transition:.2s;white-space:nowrap;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--yellow),var(--yellow-2));color:#171207;box-shadow:0 14px 30px rgba(255,178,0,.28);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(255,178,0,.38);}
+  .btn-ghost{background:transparent;color:var(--txt);box-shadow:inset 0 0 0 1.5px var(--line-2);}
+  .btn-ghost:hover{background:rgba(255,255,255,.05);}
+  .ic{width:1em;height:1em;display:block;flex:0 0 auto;}
+
+  /* ---------- Topbar ---------- */
+  .topbar{background:#070809;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted);}
+  .topbar .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;justify-content:center;padding:9px 22px;}
+  .topbar b{color:var(--silver);font-weight:700;}
+  .topbar .sep{width:1px;height:12px;background:var(--line-2);}
+
+  /* ---------- Logo ---------- */
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand .mark{width:46px;height:46px;flex:0 0 auto;}
+  .brand .wm{display:flex;flex-direction:column;line-height:1;}
+  .brand .wm .l1{font-size:26px;font-weight:900;font-style:italic;letter-spacing:1px;background:linear-gradient(180deg,#fff,#c2c8d0 55%,#8b93a0);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .brand .wm .l2{font-size:12.5px;font-weight:900;font-style:italic;letter-spacing:5px;color:var(--yellow);margin-top:2px;}
+
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(11,13,16,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;height:76px;}
+  nav{display:flex;align-items:center;gap:28px;}
+  nav a{font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.3px;transition:.2s;position:relative;}
+  nav a:hover{color:var(--txt);}
+  nav a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--yellow);transition:.2s;}
+  nav a:hover::after{width:100%;}
+  .h-cta{display:flex;align-items:center;gap:12px;}
+  .burger{display:none;background:transparent;border:1px solid var(--line-2);border-radius:9px;padding:9px;color:var(--txt);cursor:pointer;}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);}
+  .hero-bg{position:absolute;inset:0;}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.34;}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0d10 12%,rgba(11,13,16,.75) 55%,rgba(11,13,16,.35));}
+  .hero .wrap{position:relative;padding:96px 22px 84px;max-width:1100px;}
+  .hero h1{font-size:clamp(34px,6vw,62px);font-weight:900;line-height:1.04;max-width:760px;}
+  .hero h1 .am{color:var(--yellow);}
+  .hero p.lead{color:#c4ccd6;font-size:clamp(15px,1.7vw,18px);max-width:600px;margin:22px 0 32px;}
+  .hero .ctas{display:flex;flex-wrap:wrap;gap:14px;}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:58px;border-top:1px solid var(--line);padding-top:30px;}
+  .kpi .n{font-size:clamp(24px,3vw,34px);font-weight:900;color:var(--yellow);line-height:1;}
+  .kpi .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1.4px;margin-top:8px;}
+
+  /* ---------- Sections ---------- */
+  section{padding:78px 0;border-bottom:1px solid var(--line);}
+  .sec-head{max-width:680px;margin-bottom:44px;}
+  .sec-head p{color:var(--muted);margin-top:14px;font-size:16px;}
+
+  .seg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;}
+  .seg{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;transition:.22s;}
+  .seg:hover{border-color:var(--line-2);transform:translateY(-4px);background:var(--panel-2);}
+  .seg .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:rgba(255,194,26,.12);color:var(--yellow);margin-bottom:16px;}
+  .seg h3{font-size:16px;font-weight:900;}
+  .seg p{color:var(--muted);font-size:14px;margin-top:8px;}
+
+  .grid-frota{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:22px;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.22s;display:flex;flex-direction:column;}
+  .card:hover{transform:translateY(-5px);border-color:var(--line-2);box-shadow:var(--shadow);}
+  .card .ph{position:relative;aspect-ratio:16/10;overflow:hidden;}
+  .card .ph img{width:100%;height:100%;object-fit:cover;transition:.4s;}
+  .card:hover .ph img{transform:scale(1.06);}
+  .tag{position:absolute;top:12px;left:12px;background:linear-gradient(135deg,var(--yellow),var(--yellow-2));color:#171207;font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:6px 11px;border-radius:7px;}
+  .card .bd{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1;}
+  .card h3{font-size:18px;font-weight:900;}
+  .card p{color:var(--muted);font-size:14px;flex:1;}
+  .card .more{color:var(--yellow);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.6px;margin-top:6px;}
+
+  .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+  .svc{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;}
+  .svc .num{font-size:13px;font-weight:900;color:var(--yellow);letter-spacing:2px;}
+  .svc h3{font-size:19px;font-weight:900;margin:12px 0 10px;}
+  .svc p{color:var(--muted);font-size:14.5px;}
+
+  .leilao{background:linear-gradient(120deg,#151006,#0f1216 60%);border:1px solid rgba(255,194,26,.28);border-radius:22px;padding:48px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;}
+  .leilao h2 .am{color:var(--yellow);}
+  .leilao ul{list-style:none;display:grid;gap:12px;margin:22px 0 0;}
+  .leilao li{display:flex;gap:11px;align-items:flex-start;color:#cdd5de;font-size:15px;}
+  .leilao li .ic{color:var(--yellow);margin-top:4px;flex:0 0 auto;}
+
+  .sobre{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;}
+  .sobre .stats{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .sobre .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;}
+  .sobre .stat .n{font-size:32px;font-weight:900;color:var(--yellow);}
+  .sobre .stat .l{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;margin-top:6px;}
+
+  .contato{display:grid;grid-template-columns:1fr 1.05fr;gap:46px;}
+  .info-list{display:grid;gap:16px;margin-top:24px;}
+  .info{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;}
+  .info .ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(255,194,26,.12);color:var(--yellow);font-size:19px;flex:0 0 auto;}
+  .info .t{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;}
+  .info .v{font-weight:700;font-size:15px;word-break:break-word;}
+  form{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:grid;gap:16px;}
+  .field{display:grid;gap:7px;}
+  .field label{font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+  .field input,.field textarea,.field select{background:#0e1116;border:1px solid var(--line-2);border-radius:11px;padding:13px 14px;color:var(--txt);font-size:15px;outline:none;transition:.2s;}
+  .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,194,26,.14);}
+  .field textarea{resize:vertical;min-height:104px;}
+  .form-msg{display:none;background:rgba(255,194,26,.1);border:1px solid rgba(255,194,26,.4);color:var(--yellow);border-radius:11px;padding:13px 15px;font-size:14px;font-weight:600;}
+
+  /* ---------- Cards: botão de atendimento ---------- */
+  .card-cta{width:100%;justify-content:center;margin-top:14px;background:transparent;color:var(--txt);box-shadow:inset 0 0 0 1.5px var(--line-2);font-size:12.5px;padding:12px 16px;}
+  .card-cta:hover{background:linear-gradient(135deg,var(--yellow),var(--yellow-2));color:#171207;box-shadow:none;transform:none;}
+
+  /* ---------- Cadastro ---------- */
+  .cadastro-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .cadastro-grid .full{grid-column:1 / -1;}
+  .check-row{display:flex;flex-wrap:wrap;gap:10px;}
+  .check{display:inline-flex;align-items:center;gap:8px;background:#0e1116;border:1px solid var(--line-2);border-radius:10px;padding:10px 14px;font-size:13.5px;cursor:pointer;transition:.2s;}
+  .check:hover{border-color:var(--yellow);}
+  .check input{accent-color:var(--yellow);width:16px;height:16px;}
+
+  /* ---------- Modal de atendimento ---------- */
+  .modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;}
+  .modal.open{display:flex;}
+  .modal-bg{position:absolute;inset:0;background:rgba(4,6,8,.74);backdrop-filter:blur(4px);}
+  .modal-card{position:relative;width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line-2);border-radius:20px;padding:28px;box-shadow:var(--shadow);animation:pop .25s ease;}
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98);}to{opacity:1;transform:none;}}
+  .modal-card .x{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:9px;background:transparent;border:1px solid var(--line-2);color:var(--muted);cursor:pointer;display:grid;place-items:center;transition:.2s;}
+  .modal-card .x:hover{color:var(--txt);border-color:var(--yellow);}
+  .modal-card h3{font-size:22px;font-weight:900;text-transform:uppercase;}
+  .modal-card .sub{color:var(--yellow);font-weight:800;font-size:12.5px;letter-spacing:2px;text-transform:uppercase;margin:8px 0 20px;}
+  .modal-card form{background:transparent;border:0;padding:0;gap:14px;}
+
+  footer{background:#070809;padding:54px 0 30px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;margin-bottom:36px;}
+  .foot-grid h4{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--yellow);margin-bottom:16px;}
+  .foot-grid p,.foot-grid a{color:var(--muted);font-size:14px;}
+  .foot-grid a{display:block;margin-bottom:9px;transition:.2s;}
+  .foot-grid a:hover{color:var(--txt);}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#5f6b78;font-size:12.5px;}
+
+  @media (max-width:980px){
+    .leilao{grid-template-columns:1fr;padding:34px;}
+    .sobre{grid-template-columns:1fr;gap:34px;}
+    .contato{grid-template-columns:1fr;gap:34px;}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:26px;}
+  }
+  @media (max-width:820px){
+    nav,.h-cta .btn{display:none;}
+    .burger{display:block;}
+    .kpis{grid-template-columns:1fr 1fr;}
+    header .wrap{height:68px;}
+  }
+  @media (max-width:560px){
+    section{padding:56px 0;}
+    .hero .wrap{padding:66px 20px 60px;}
+    .foot-grid{grid-template-columns:1fr;}
+    .topbar .sep{display:none;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="wrap">
+      <span><b>STR Máquinas</b> · Niterói/RJ</span>
+      <span class="sep"></span>
+      <span>CNPJ <b>53.594.126/0001-06</b></span>
+      <span class="sep"></span>
+      <span>Venda · Locação · Leilão</span>
+      <span class="sep"></span>
+      <span><b>strmaquinarios2012@outlook.com</b></span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="STR Máquinas">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="ylw" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9d00"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="14" fill="#0f1216"/>
+          <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="rgba(255,255,255,.08)"/>
+          <path d="M18 46 L30 20 L36 20 L26 46 Z" fill="url(#ylw)"/>
+          <path d="M27 46 L39 20 L45 20 L35 46 Z" fill="url(#ylw)" opacity=".82"/>
+          <path d="M36 46 L46 24 L51 24 L43 46 Z" fill="url(#ylw)" opacity=".6"/>
+        </svg>
+        <span class="wm"><span class="l1">STR</span><span class="l2">MÁQUINAS</span></span>
+      </a>
+      <nav>
+        <a href="#segmentos">Segmentos</a>
+        <a href="#frota">Frota</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#leilao">Leilão</a>
+        <a href="#cadastro">Cadastro</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="h-cta">
+        <a class="btn btn-primary" href="#contato">Solicitar orçamento</a>
+        <button class="burger" id="burger" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-bg">
+        <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=yellow%20heavy%20excavator%20working%20on%20a%20large%20construction%20site%20at%20sunset%2C%20dramatic%20industrial%20photography&image_size=landscape_16_9" alt="Escavadeira em operação" />
+      </div>
+      <div class="wrap">
+        <span class="eyebrow">Máquinas pesadas · Niterói/RJ</span>
+        <h1>Sua operação não para. <span class="am">A máquina certa, na hora certa.</span></h1>
+        <p class="lead">Venda, locação e leilão de tratores, máquinas para escavação e mineração, equipamentos agro, carretas, caminhões e drones de serviço — com atendimento técnico e suporte de ponta a ponta.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#frota">Ver frota disponível</a>
+          <a class="btn btn-ghost" href="#contato">Falar com a equipe</a>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="n">Venda</div><div class="l">Máquinas e implementos</div></div>
+          <div class="kpi"><div class="n">Locação</div><div class="l">Curto e longo prazo</div></div>
+          <div class="kpi"><div class="n">Leilão</div><div class="l">Lotes e oportunidades</div></div>
+          <div class="kpi"><div class="n">Suporte</div><div class="l">Técnica e peças</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Segmentos -->
+    <section id="segmentos">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Segmentos atendidos</span>
+          <h2>Equipamento para cada frente de trabalho</h2>
+          <p>Atendemos construtoras, mineradoras, produtores rurais, transportadoras e operações de infraestrutura com o equipamento adequado a cada serviço.</p>
+        </div>
+        <div class="seg-grid">
+          <div class="seg">
+            <div class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18M5 20v-6h4v6M9 14l3-9 3 9M14 20v-5h4v5"/></svg></div>
+            <h3>Escavação</h3>
+            <p>Escavadeiras, minicarregadeiras e retroescavadeiras para terraplenagem e obras.</p>
+          </div>
+          <div class="seg">
+            <div class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 18h20M4 18v-5h7l3-4h6v9M7 13V9h4"/></svg></div>
+            <h3>Mineração</h3>
+            <p>Máquinas robustas para operação severa, alta produtividade e baixo tempo de parada.</p>
+          </div>
+          <div class="seg">
+            <div class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17h18M6 17V9h5l2 3h5v5M14 7v5"/></svg></div>
+            <h3>Agro</h3>
+            <p>Tratores, pulverizadores e implementos para preparo, plantio e colheita.</p>
+          </div>
+          <div class="seg">
+            <div class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 16h11V8H2zM13 16h4l4-4v4h-0M5 19a1.6 1.6 0 100-3.2 1.6 1.6 0 000 3.2M17 19a1.6 1.6 0 100-3.2 1.6 1.6 0 000 3.2"/></svg></div>
+            <h3>Transporte</h3>
+            <p>Caminhões, carretas e semirreboques para carga pesada e logística.</p>
+          </div>
+          <div class="seg">
+            <div class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2.4"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M17.7 6.3l-2.1 2.1M8.4 15.6l-2.1 2.1"/></svg></div>
+            <h3>Drones de serviço</h3>
+            <p>Mapeamento, inspeção e acompanhamento de obra com drones profissionais.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frota -->
+    <section id="frota">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Frota & Equipamentos</span>
+          <h2>Soluções para venda, locação e leilão</h2>
+          <p>Consulte a disponibilidade da máquina que sua operação precisa. Condições de locação e participação em leilão sob consulta.</p>
+        </div>
+        <div class="grid-frota">
+
+          <article class="card" data-maquina="Tratores">
+            <div class="ph"><span class="tag">Venda &amp; Locação</span>
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=modern%20agricultural%20tractor%20working%20in%20a%20field%2C%20professional%20photo&image_size=landscape_4_3" alt="Tratores" />
+            </div>
+            <div class="bd"><h3>Tratores</h3><p>Tratores agrícolas e de esteira para preparo de solo, movimentação e serviços pesados.</p>
+              <button class="btn card-cta" type="button">Solicitar atendimento</button>
+            </div>
+          </article>
+
+          <article class="card" data-maquina="Máquinas para escavação">
+            <div class="ph"><span class="tag">Venda &amp; Locação</span>
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=yellow%20hydraulic%20excavator%20digging%20soil%20at%20a%20construction%20site&image_size=landscape_4_3" alt="Máquinas para escavação" />
+            </div>
+            <div class="bd"><h3>Máquinas para escavação</h3><p>Escavadeiras, retroescavadeiras e minicarregadeiras para obras e terraplenagem.</p>
+              <button class="btn card-cta" type="button">Solicitar atendimento</button>
+            </div>
+          </article>
+
+          <article class="card" data-maquina="Mineração">
+            <div class="ph"><span class="tag">Venda &amp; Locação</span>
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=giant%20mining%20haul%20truck%20in%20an%20open%20pit%20mine&image_size=landscape_4_3" alt="Mineração" />
+            </div>
+            <div class="bd"><h3>Mineração</h3><p>Máquinas de grande porte para operação severa e alta produtividade.</p>
+              <button class="btn card-cta" type="button">Solicitar atendimento</button>
+            </div>
+          </article>
+
+          <article class="card" data-maquina="Agro">
+            <div class="ph"><span class="tag">Venda &amp; Locação</span>
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=combine%20harvester%20in%20a%20golden%20grain%20field%2C%20agriculture&image_size=landscape_4_3" alt="Agro" />
+            </div>
+            <div class="bd"><h3>Agro</h3><p>Colheitadeiras, pulverizadores e implementos para toda a safra.</p>
+              <button class="btn card-cta" type="button">Solicitar atendimento</button>
+            </div>
+          </article>
+
+          <article class="card" data-maquina="Carretas">
+            <div class="ph"><span class="tag">Venda &amp; Locação</span>
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=semi%20trailer%20truck%20on%20a%20highway%2C%20logistics%20photography&image_size=landscape_4_3" alt="Carretas" />
+            </div>
+            <div class="bd"><h3>Carretas</h3><p>Semirreboques e carretas para transporte de carga pesada e volumosa.</p>
+              <button class="btn card-cta" type="button">Solicitar atendimento</button>
+            </div>
+          </article>
+
+          <article class="card" data-maquina="Caminhões">
+            <div class="ph"><span class="tag">Venda &amp; Locação</span>
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=heavy%20duty%20dump%20truck%20at%20a%20construction%20yard&image_size=landscape_4_3" alt="Caminhões" />
+            </div>
+            <div class="bd"><h3>Caminhões</h3><p>Caminhões basculantes e de apoio para obras, mineração e estradas.</p>
+              <button class="btn card-cta" type="button">Solicitar atendimento</button>
+            </div>
+          </article>
+
+          <article class="card" data-maquina="Drones de serviço">
+            <div class="ph"><span class="tag">Venda &amp; Locação</span>
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=industrial%20survey%20drone%20flying%20over%20a%20construction%20site&image_size=landscape_4_3" alt="Drones de serviço" />
+            </div>
+            <div class="bd"><h3>Drones de serviço</h3><p>Mapeamento, inspeção e monitoramento com aeronaves e câmeras profissionais.</p>
+              <button class="btn card-cta" type="button">Solicitar atendimento</button>
+            </div>
+          </article>
+
+          <article class="card" data-maquina="Motoniveladora">
+            <div class="ph"><span class="tag">Locação</span>
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=motor%20grader%20leveling%20a%20road%20under%20construction&image_size=landscape_4_3" alt="Motoniveladora" />
+            </div>
+            <div class="bd"><h3>Motoniveladora</h3><p>Nivelamento e acabamento de vias, pátios e estradas rurais.</p>
+              <button class="btn card-cta" type="button">Solicitar atendimento</button>
+            </div>
+          </article>
+
+          <article class="card" data-maquina="Pá carregadeira">
+            <div class="ph"><span class="tag">Venda &amp; Locação</span>
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=wheel%20loader%20loading%20gravel%20at%20a%20quarry&image_size=landscape_4_3" alt="Pá carregadeira" />
+            </div>
+            <div class="bd"><h3>Pá carregadeira</h3><p>Carregamento e movimentação de terra, brita e agregados em alta produção.</p>
+              <button class="btn card-cta" type="button">Solicitar atendimento</button>
+            </div>
+          </article>
+
+          <article class="card" data-maquina="Rolo compactador">
+            <div class="ph"><span class="tag">Locação</span>
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=road%20roller%20compacting%20asphalt%20on%20a%20highway&image_size=landscape_4_3" alt="Rolo compactador" />
+            </div>
+            <div class="bd"><h3>Rolo compactador</h3><p>Compactação de asfalto e solo para pavimentação e obras de base.</p>
+              <button class="btn card-cta" type="button">Solicitar atendimento</button>
+            </div>
+          </article>
+
+          <article class="card" data-maquina="Trator de esteira">
+            <div class="ph"><span class="tag">Venda &amp; Locação</span>
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=bulldozer%20crawler%20tractor%20moving%20earth%20on%20construction%20site&image_size=landscape_4_3" alt="Trator de esteira" />
+            </div>
+            <div class="bd"><h3>Trator de esteira</h3><p>Movimentação de terra e abertura de frentes em terrenos pesados.</p>
+              <button class="btn card-cta" type="button">Solicitar atendimento</button>
+            </div>
+          </article>
+
+          <article class="card" data-maquina="Guindaste / Munck">
+            <div class="ph"><span class="tag">Locação</span>
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=mobile%20crane%20truck%20lifting%20a%20load%20at%20a%20construction%20site&image_size=landscape_4_3" alt="Guindaste / Munck" />
+            </div>
+            <div class="bd"><h3>Guindaste / Munck</h3><p>Içamento e movimentação de cargas pesadas com operação especializada.</p>
+              <button class="btn card-cta" type="button">Solicitar atendimento</button>
+            </div>
+          </article>
+
+          <article class="card" data-maquina="Empilhadeira">
+            <div class="ph"><span class="tag">Venda &amp; Locação</span>
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=forklift%20in%20a%20warehouse%20logistics%20operation&image_size=landscape_4_3" alt="Empilhadeira" />
+            </div>
+            <div class="bd"><h3>Empilhadeira</h3><p>Movimentação de cargas em galpões, pátios e centros de distribuição.</p>
+              <button class="btn card-cta" type="button">Solicitar atendimento</button>
+            </div>
+          </article>
+
+          <article class="card" data-maquina="Perfuratriz">
+            <div class="ph"><span class="tag">Locação</span>
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=rock%20drilling%20rig%20machine%20on%20a%20construction%20site&image_size=landscape_4_3" alt="Perfuratriz" />
+            </div>
+            <div class="bd"><h3>Perfuratriz</h3><p>Perfuração de rocha e solo para mineração, fundação e detonação.</p>
+              <button class="btn card-cta" type="button">Solicitar atendimento</button>
+            </div>
+          </article>
+
+          <article class="card" data-maquina="Caminhão betoneira">
+            <div class="ph"><span class="tag">Venda</span>
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=concrete%20mixer%20truck%20at%20a%20construction%20site&image_size=landscape_4_3" alt="Caminhão betoneira" />
+            </div>
+            <div class="bd"><h3>Caminhão betoneira</h3><p>Transporte e lançamento de concreto em obras e infraestrutura.</p>
+              <button class="btn card-cta" type="button">Solicitar atendimento</button>
+            </div>
+          </article>
+
+          <article class="card" data-maquina="Drone agrícola">
+            <div class="ph"><span class="tag">Venda &amp; Locação</span>
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=agricultural%20spraying%20drone%20flying%20over%20a%20farm%20field&image_size=landscape_4_3" alt="Drone agrícola" />
+            </div>
+            <div class="bd"><h3>Drone agrícola</h3><p>Pulverização e monitoramento de lavouras com agricultura de precisão.</p>
+              <button class="btn card-cta" type="button">Solicitar atendimento</button>
+            </div>
+          </article>
+
+          <article class="card" data-maquina="Semirreboque graneleiro">
+            <div class="ph"><span class="tag">Venda &amp; Leilão</span>
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=grain%20semi%20trailer%20truck%20at%20a%20farm&image_size=landscape_4_3" alt="Semirreboque graneleiro" />
+            </div>
+            <div class="bd"><h3>Semirreboque graneleiro</h3><p>Transporte de grãos e carga a granel no agronegócio.</p>
+              <button class="btn card-cta" type="button">Solicitar atendimento</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Como trabalhamos</span>
+          <h2>Serviços da STR Máquinas</h2>
+        </div>
+        <div class="services">
+          <div class="svc"><span class="num">01</span><h3>Venda</h3><p>Máquinas novas e seminovas, com procedência e condições comerciais sob consulta.</p></div>
+          <div class="svc"><span class="num">02</span><h3>Locação</h3><p>Frota para obras e operações — contratos por período, com suporte durante toda a locação.</p></div>
+          <div class="svc"><span class="num">03</span><h3>Leilão</h3><p>Lotes de máquinas, veículos e equipamentos com oportunidades para arrematação.</p></div>
+          <div class="svc"><span class="num">04</span><h3>Suporte & Peças</h3><p>Acompanhamento técnico, manutenção e reposição de peças para manter sua operação rodando.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leilão -->
+    <section id="leilao">
+      <div class="wrap">
+        <div class="leilao">
+          <div>
+            <span class="eyebrow">Destaque</span>
+            <h2>Leilão de máquinas e veículos <span class="am">STR Máquinas</span></h2>
+            <ul>
+              <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg> Tratores, escavadeiras, carretas e caminhões</li>
+              <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg> Lotes com condições especiais de arrematação</li>
+              <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg> Informações de datas e regras direto com a equipe</li>
+            </ul>
+          </div>
+          <div style="display:grid;gap:14px;">
+            <a class="btn btn-primary" href="#contato">Quero participar do leilão</a>
+            <a class="btn btn-ghost" href="mailto:strmaquinarios2012@outlook.com">strmaquinarios2012@outlook.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre">
+      <div class="wrap">
+        <div class="sobre">
+          <div>
+            <span class="eyebrow">Sobre a STR Máquinas</span>
+            <h2>Máquinas pesadas com atendimento de verdade</h2>
+            <p class="muted" style="margin-top:16px;font-size:16px;">A STR Máquinas comercializa, loca e leiloa máquinas e equipamentos pesados para os setores de construção, mineração, agro e transporte. Atuamos a partir de Niterói/RJ com foco em equipamento adequado, condições claras e suporte que acompanha sua operação do início ao fim.</p>
+            <a class="btn btn-primary" href="#contato" style="margin-top:26px;">Falar com um especialista</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><div class="n">3</div><div class="l">Modelos de negócio: venda, locação e leilão</div></div>
+            <div class="stat"><div class="n">5+</div><div class="l">Segmentos atendidos</div></div>
+            <div class="stat"><div class="n">RJ</div><div class="l">Sede em Niterói</div></div>
+            <div class="stat"><div class="n">360°</div><div class="l">Suporte, peças e manutenção</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cadastro -->
+    <section id="cadastro">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Cadastro</span>
+          <h2>Cadastre-se e agilize seu atendimento</h2>
+          <p>Faça seu cadastro para receber condições de venda, locação e leilão, além das novidades da STR Máquinas.</p>
+        </div>
+        <form id="cadForm" style="max-width:820px;">
+          <div class="form-msg" id="cadMsg"></div>
+          <div class="cadastro-grid">
+            <div class="field">
+              <label for="cNome">Nome / Razão social</label>
+              <input id="cNome" required placeholder="Seu nome ou empresa" />
+            </div>
+            <div class="field">
+              <label for="cEmail">E-mail</label>
+              <input id="cEmail" type="email" required placeholder="voce@email.com" />
+            </div>
+            <div class="field">
+              <label for="cTel">Telefone / WhatsApp</label>
+              <input id="cTel" required placeholder="(21) 90000-0000" />
+            </div>
+            <div class="field">
+              <label for="cCidade">Cidade/UF</label>
+              <input id="cCidade" placeholder="Niterói/RJ" />
+            </div>
+            <div class="field full">
+              <label for="cPerfil">Perfil</label>
+              <select id="cPerfil">
+                <option>Cliente</option>
+                <option>Fornecedor</option>
+                <option>Parceiro</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label>Segmentos de interesse</label>
+              <div class="check-row">
+                <label class="check"><input type="checkbox" value="Escavação" />Escavação</label>
+                <label class="check"><input type="checkbox" value="Mineração" />Mineração</label>
+                <label class="check"><input type="checkbox" value="Agro" />Agro</label>
+                <label class="check"><input type="checkbox" value="Transporte" />Transporte</label>
+                <label class="check"><input type="checkbox" value="Drones de serviço" />Drones de serviço</label>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit" style="justify-content:center;">Criar cadastro</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" style="border-bottom:0;">
+      <div class="wrap">
+        <div class="contato">
+          <div>
+            <span class="eyebrow">Fale com a STR Máquinas</span>
+            <h2>Peça seu orçamento</h2>
+            <p class="muted" style="margin-top:14px;">Informe a máquina ou o serviço de interesse e nossa equipe retorna com disponibilidade e condições.</p>
+            <div class="info-list">
+              <div class="info">
+                <span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+                <div><div class="t">E-mail</div><div class="v">strmaquinarios2012@outlook.com</div></div>
+              </div>
+              <div class="info">
+                <span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+                <div><div class="t">Localização</div><div class="v">Niterói/RJ</div></div>
+              </div>
+              <div class="info">
+                <span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+                <div><div class="t">CNPJ</div><div class="v">53.594.126/0001-06</div></div>
+              </div>
+            </div>
+          </div>
+
+          <form id="form" novalidate>
+            <div class="form-msg" id="formMsg"></div>
+            <div class="field">
+              <label for="nome">Nome / Empresa</label>
+              <input id="nome" name="nome" required placeholder="Seu nome ou razão social" />
+            </div>
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" required placeholder="voce@email.com" />
+            </div>
+            <div class="field">
+              <label for="interesse">Interesse</label>
+              <select id="interesse" name="interesse">
+                <option>Compra de máquina</option>
+                <option>Locação de máquina</option>
+                <option>Leilão</option>
+                <option>Peças e manutenção</option>
+                <option>Outro assunto</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="msg">Mensagem</label>
+              <textarea id="msg" name="msg" required placeholder="Descreva a máquina/serviço e sua necessidade."></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit" style="justify-content:center;">Enviar solicitação</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="#top" style="margin-bottom:16px;">
+            <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+              <defs><linearGradient id="ylw2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9d00"/></linearGradient></defs>
+              <rect width="64" height="64" rx="14" fill="#0f1216"/>
+              <path d="M18 46 L30 20 L36 20 L26 46 Z" fill="url(#ylw2)"/>
+              <path d="M27 46 L39 20 L45 20 L35 46 Z" fill="url(#ylw2)" opacity=".82"/>
+              <path d="M36 46 L46 24 L51 24 L43 46 Z" fill="url(#ylw2)" opacity=".6"/>
+            </svg>
+            <span class="wm"><span class="l1">STR</span><span class="l2">MÁQUINAS</span></span>
+          </a>
+          <p>Venda, locação e leilão de máquinas pesadas para construção, mineração, agro e transporte.</p>
+        </div>
+        <div>
+          <h4>Navegação</h4>
+          <a href="#segmentos">Segmentos</a>
+          <a href="#frota">Frota</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#leilao">Leilão</a>
+          <a href="#cadastro">Cadastro</a>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <a href="mailto:strmaquinarios2012@outlook.com">strmaquinarios2012@outlook.com</a>
+          <p style="margin-bottom:9px;">Niterói/RJ</p>
+          <p>CNPJ 53.594.126/0001-06</p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span id="ano"></span> STR Máquinas. Todos os direitos reservados.</span>
+        <span>Niterói/RJ · CNPJ 53.594.126/0001-06</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de atendimento -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-bg" data-close></div>
+    <div class="modal-card">
+      <button class="x" data-close aria-label="Fechar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <h3>Falar com atendente</h3>
+      <div class="sub" id="mMaquina">Equipamento</div>
+      <form id="atendForm">
+        <div class="form-msg" id="atendMsg"></div>
+        <div class="field"><label for="aNome">Nome / Empresa</label><input id="aNome" required placeholder="Seu nome ou empresa" /></div>
+        <div class="field"><label for="aEmail">E-mail</label><input id="aEmail" type="email" required placeholder="voce@email.com" /></div>
+        <div class="field"><label for="aTel">Telefone / WhatsApp</label><input id="aTel" placeholder="(21) 90000-0000" /></div>
+        <div class="field"><label for="aMsg">Sua solicitação</label><textarea id="aMsg" required placeholder="Ex.: Tenho interesse na locação deste equipamento."></textarea></div>
+        <button class="btn btn-primary" type="submit" style="justify-content:center;">Encaminhar ao atendente</button>
+      </form>
+    </div>
+  </div>
+
+<script>
+  (function(){
+    document.getElementById("ano").textContent = new Date().getFullYear();
+
+    // Menu mobile — rola até as seções
+    var burger = document.getElementById("burger");
+    burger.addEventListener("click", function(){
+      var alvo = document.querySelector("#segmentos");
+      if(alvo) alvo.scrollIntoView({behavior:"smooth"});
+    });
+
+    // Formulário: monta um e-mail para a STR Máquinas
+    var form = document.getElementById("form");
+    var msg = document.getElementById("formMsg");
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var nome = form.nome.value.trim();
+      var email = form.email.value.trim();
+      var interesse = form.interesse.value;
+      var texto = form.msg.value.trim();
+      if(!nome || !email || !texto){
+        msg.style.display = "block";
+        msg.textContent = "Preencha nome, e-mail e mensagem.";
+        return;
+      }
+      var assunto = "Orçamento STR Máquinas — " + interesse;
+      var corpo = "Nome/Empresa: " + nome + "\nE-mail: " + email + "\nInteresse: " + interesse + "\n\n" + texto;
+      window.location.href = "mailto:strmaquinarios2012@outlook.com?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo);
+      msg.style.display = "block";
+      msg.textContent = "Abrindo seu e-mail para enviar a solicitação…";
+      form.reset();
+    });
+
+    // ---------- Modal de atendimento por equipamento ----------
+    var modal = document.getElementById("modal");
+    var mMaquina = document.getElementById("mMaquina");
+    var atendForm = document.getElementById("atendForm");
+    var atendMsg = document.getElementById("atendMsg");
+    var maquinaAtual = "";
+
+    function abrirModal(nome){
+      maquinaAtual = nome;
+      mMaquina.textContent = nome;
+      atendMsg.style.display = "none";
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+    function fecharModal(){
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-close]"), function(el){
+      el.addEventListener("click", fecharModal);
+    });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape") fecharModal(); });
+
+    Array.prototype.forEach.call(document.querySelectorAll(".card-cta"), function(btn){
+      btn.addEventListener("click", function(){
+        var card = btn.closest(".card");
+        abrirModal(card ? card.getAttribute("data-maquina") : "Equipamento");
+      });
+    });
+
+    atendForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      var nome = atendForm.aNome.value.trim();
+      var email = atendForm.aEmail.value.trim();
+      var tel = atendForm.aTel.value.trim();
+      var texto = atendForm.aMsg.value.trim();
+      if(!nome || !email || !texto){
+        atendMsg.style.display = "block";
+        atendMsg.textContent = "Preencha nome, e-mail e a solicitação.";
+        return;
+      }
+      var assunto = "Atendimento STR Máquinas — " + maquinaAtual;
+      var corpo = "Equipamento: " + maquinaAtual + "\nNome/Empresa: " + nome + "\nE-mail: " + email + "\nTelefone: " + tel + "\n\nSolicitação:\n" + texto;
+      window.location.href = "mailto:strmaquinarios2012@outlook.com?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo);
+      atendMsg.style.display = "block";
+      atendMsg.textContent = "Encaminhando sua solicitação ao atendente…";
+      atendForm.reset();
+      setTimeout(fecharModal, 1400);
+    });
+
+    // ---------- Cadastro ----------
+    var cadForm = document.getElementById("cadForm");
+    var cadMsg = document.getElementById("cadMsg");
+    cadForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      var nome = cadForm.cNome.value.trim();
+      var email = cadForm.cEmail.value.trim();
+      var tel = cadForm.cTel.value.trim();
+      var cidade = cadForm.cCidade.value.trim();
+      var perfil = cadForm.cPerfil.value;
+      var segs = Array.prototype.slice.call(cadForm.querySelectorAll(".check input:checked")).map(function(i){ return i.value; });
+      if(!nome || !email || !tel){
+        cadMsg.style.display = "block";
+        cadMsg.textContent = "Preencha nome, e-mail e telefone.";
+        return;
+      }
+      var assunto = "Novo cadastro STR Máquinas — " + nome;
+      var corpo = "Nome/Empresa: " + nome + "\nE-mail: " + email + "\nTelefone: " + tel + "\nCidade/UF: " + cidade + "\nPerfil: " + perfil + "\nSegmentos de interesse: " + (segs.join(", ") || "-");
+      window.location.href = "mailto:strmaquinarios2012@outlook.com?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo);
+      cadMsg.style.display = "block";
+      cadMsg.textContent = "Cadastro pronto! Confira e envie no seu e-mail.";
+      cadForm.reset();
+    });
+  })();
+</script>
+</body>
+</html>
